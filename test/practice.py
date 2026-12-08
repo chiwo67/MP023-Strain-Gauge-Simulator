@@ -3,7 +3,8 @@ name = input("Enter your name: ")
 print("Hello, " + name + "! Welcome to the program.")
 mathematicsmarks = float(input("Enter your mathematics marks:"))
 MathMark = float(mathematicsmarks)
-physicsmarks = float(input("Enter your physics marks:"))
-phycMark = float(physicsmarks)
+physicsmarks = f(input("Enter your physics marks:"))
+phycMark = (physicsmarks)
 average = (MathMark + phycMark) / 2
-print("Your average marks are: " + str(average))
+print(f"Your average marks are:{average} " )
+if average >=
