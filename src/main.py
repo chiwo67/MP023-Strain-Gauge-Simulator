@@ -5,5 +5,7 @@ strain_limit = float(input("Enter the strain limit: "))
 
 if gauge_factor > 0 and supply_voltage > 0 and strain_limit > 0:
     print("Valid values entered.")
+    bridge_output_voltage = (gauge_factor * supply_voltage * applied_microstrain *10**-3) / 4
+    print(f"The bridge output voltage is: {bridge_output_voltage} V")
 else:
     print("Please enter valid values for all parameters.")
