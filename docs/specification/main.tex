@@ -1,0 +1,198 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\textbf{UNIVERSITY OF NAIROBI}\\
+\textbf{FEE 3131 -- COMPUTER SCIENCE}\\
+\textbf{PROJECT SPECIFICATION}\\
+\textbf{MP023 -- Strain-Gauge Bridge Measurement Simulator}
+
+\textbf{Name: Ryan Chiwo. Registration Number: FEE3/151896/2026.}
+
+\textbf{1.\ul{Project objective}}
+
+\textbf{The strain-gauge bridge measurement simulator is built to
+calculate bridge output voltage from strain and vice versa. The project
+aims to detect and flag overloads when the strain limit is exceeded,
+calculate summary statistics and plot a graph of strain against time.}
+
+\textbf{2.\ul{Inputs}}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\ul{Input}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\ul{Unit}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\ul{Example}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Gauge factor} & \textbf{No units} & \textbf{2} \\
+\textbf{Supply voltage} & \textbf{V} & \textbf{5} \\
+\textbf{Bridge output voltage} & \textbf{mV} & \textbf{1.25} \\
+\textbf{Time} & \textbf{seconds} & \textbf{1} \\
+Applied strain & \textbf{Micro-strain} & \textbf{500} \\
+\textbf{Strain limit} & \textbf{Micro-strain} & \textbf{1500} \\
+\end{longtable}
+}
+
+\textbf{\ul{3.Output}}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3332}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Output}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Unit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Description}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Bridge output voltage} & \textbf{mV} & \textbf{This is the
+calculated voltage across the circuit caused by the strain} \\
+\textbf{Calculated strain} & \textbf{Micro-strain} & \textbf{This is the
+strain calculated from bridge voltage} \\
+\textbf{Overload status} & \textbf{No units} & \textbf{This shows
+whether the strain limit is surpassed} \\
+\textbf{Graph} & \textbf{Micro-strain against seconds} & \textbf{This
+shows how strain varies with time} \\
+\end{longtable}
+}
+
+\textbf{4.\ul{Assumptions}}
+
+\textbf{The supply voltage, gauge factor, bridge voltage all remains
+constant.}
+
+\textbf{5.\ul{Examples}}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\ul{Input}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\ul{Expected output}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Forward Calculation} & \textbf{500 Micro-strain} &
+\textbf{1.25mV} \\
+\textbf{Reverse Calculation} & \textbf{2.5mV} & \textbf{1000
+Micro-strain} \\
+\textbf{Overload detection} & \textbf{5mV} & \textbf{2000
+Micro-strain} \\
+\end{longtable}
+}
+
+\textbf{6.\ul{CSV EXAMPLE}}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Time(s)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bridge output voltage (mV)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{0} & \textbf{0.00} \\
+\textbf{1} & \textbf{1.25} \\
+\textbf{2} & \textbf{2.50} \\
+\textbf{3} & \textbf{3.75} \\
+\end{longtable}
+}
+
+\end{document}
