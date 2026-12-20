@@ -16,4 +16,5 @@ else:
 
 mode = input("Enter the mode (forward/backward): ")
 if mode == "forward": 
-    supply_voltage = float(input("Enter the supply voltage: "))   
+    supply_voltage = float(input("Enter the supply voltage: "))
+    1   
