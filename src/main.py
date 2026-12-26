@@ -9,3 +9,8 @@ def validate_inputs(gauge_factor, supply_voltage, strain_limit):
         return True
     else:
         return False
+
+if validate_inputs(gauge_factor, supply_voltage, strain_limit) == True:
+    print("Inputs are valid.")
+else:
+    print("Invalid inputs. Please enter positive values for gauge factor, supply voltage, and strain limit.")
