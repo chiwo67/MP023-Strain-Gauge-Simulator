@@ -7,12 +7,17 @@ def validate_inputs(gauge_factor, supply_voltage, strain_limit):
 
 
 def forward_voltage_calculation(gauge_factor, supply_voltage, applied_microstrain):
-    check_overload(applied_microstrain, strain_limit)
+   
     return (gauge_factor * supply_voltage * applied_microstrain * 10**-3) / 4
 
 def backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage):
-    check_overload(applied_microstrain, strain_limit)
+    
     return (4000 *  bridge_voltage ) / (gauge_factor * supply_voltage)  
+def check_overload(microstrain, strain_limit):
+    if abs(microstrain) > strain_limit:
+        print("Warning: Applied microstrain exceeds the strain limit!")
+    else:
+        print("Applied microstrain is within the strain limit.")
 
 gauge_factor = float(input("Enter the gauge factor: "))
 supply_voltage = float(input("Enter the supply voltage: "))
@@ -34,16 +39,12 @@ if mode == "forward":
      applied_microstrain= float(input("Enter the applied microstrain: "))
      forward_voltage = forward_voltage_calculation(gauge_factor, supply_voltage, applied_microstrain)
      print(f"Forward voltage: {forward_voltage}")
+     check_overload(applied_microstrain, strain_limit)
 elif mode == "backward":
      bridge_voltage = float(input("Enter the bridge voltage: "))
      backward_voltage = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
      print(f"Backward voltage: {backward_voltage}")
-
-def check_overload(microstrain, strain_limit):
-    if abs(microstrain) > strain_limit:
-        print("Warning: Applied microstrain exceeds the strain limit!")
-    else:
-        print("Applied microstrain is within the strain limit.")
+     check_overload(applied_microstrain, strain_limit)
 
 
-check_overload(applied_microstrain, strain_limit)
+
