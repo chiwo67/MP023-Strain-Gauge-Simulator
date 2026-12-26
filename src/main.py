@@ -36,4 +36,10 @@ elif mode == "backward":
      backward_voltage = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
      print(f"Backward voltage: {backward_voltage}")
 
+def check_overload(microstrain, strain_limit):
+    if microstrain > strain_limit:
+        print("Warning: Applied microstrain exceeds the strain limit!")
+    else:
+        print("Applied microstrain is within the strain limit.")
 
+check_overload(applied_microstrain, strain_limit)
