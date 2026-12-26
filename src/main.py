@@ -1,3 +1,4 @@
+import csv
 def validate_inputs(gauge_factor, supply_voltage, strain_limit):
     if gauge_factor > 0 and supply_voltage > 0 and strain_limit > 0:
         return True
@@ -44,7 +45,7 @@ elif mode == "backward":
      bridge_voltage = float(input("Enter the bridge voltage: "))
      backward_voltage = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
      print(f"Backward voltage: {backward_voltage}")
-     check_overload(applied_microstrain, strain_limit)
+     check_overload(backward_voltage, strain_limit)
 
 
 
