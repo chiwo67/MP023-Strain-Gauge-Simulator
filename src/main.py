@@ -47,5 +47,14 @@ elif mode == "backward":
      print(f"Backward voltage: {backward_voltage}")
      check_overload(backward_voltage, strain_limit)
 
+def reader(filename):
+    with open('data/readings.csv', 'r') as file:
+        csv_reader = csv.DictReader(file)
+        for row in csv_reader:
+            time = float(row['time'])
+            bridge_voltage = float(row['bridge_voltage'])
+            print(f"Time: {time}, Bridge Voltage: {bridge_voltage}")
+
+reader('data/readings.csv')
 
 
