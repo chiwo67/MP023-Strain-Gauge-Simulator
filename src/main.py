@@ -17,8 +17,10 @@ def backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage):
 def check_overload(microstrain, strain_limit):
     if abs(microstrain) > strain_limit:
         print("Warning: Applied microstrain exceeds the strain limit!")
+        return True
     else:
         print("Applied microstrain is within the strain limit.")
+        return False
 
 gauge_factor = float(input("Enter the gauge factor: "))
 supply_voltage = float(input("Enter the supply voltage: "))
