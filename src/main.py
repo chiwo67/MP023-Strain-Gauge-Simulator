@@ -48,7 +48,8 @@ elif mode == "backward":
      check_overload(backward_voltage, strain_limit)
 
 def reader(filename):
-    with open('data/readings.csv', 'r') as file:
+    with open(filename, 'r', newline="") as file:
+       
         csv_reader = csv.DictReader(file)
         for row in csv_reader:
             time = float(row['time'])
