@@ -64,7 +64,8 @@ def reader(filename):
     time_values = []
     strain_values = []
     total_overload = 0
-    with open(filename, 'r', newline="") as file:
+    with open(filename, 'r', newline="") as file,\
+        open('data/results.csv', 'w', newline="") as output_file:
        
         csv_reader = csv.DictReader(file)
         for row in csv_reader:
