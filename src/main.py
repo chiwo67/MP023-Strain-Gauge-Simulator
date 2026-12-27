@@ -72,6 +72,10 @@ def reader(filename):
     max_strain = max(strain_values)
     average_strain = sum(strain_values) / len(strain_values)
     total_readings = len(strain_values)
+    print(f"Minimum strain: {min_strain}")
+    print(f"Maximum strain: {max_strain}")
+    print(f"Average strain: {average_strain}")
+    print(f"Total readings: {total_readings}")
     print(f"Total overload events: {total_overload}")
     
 
