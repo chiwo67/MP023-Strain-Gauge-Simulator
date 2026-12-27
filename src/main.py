@@ -1,4 +1,5 @@
 import csv
+import matplotlib.pyplot as plt
 def validate_inputs(gauge_factor, supply_voltage, strain_limit):
     if gauge_factor > 0 and supply_voltage > 0 and strain_limit > 0:
         return True
