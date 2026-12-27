@@ -52,8 +52,8 @@ def reader(filename):
        
         csv_reader = csv.DictReader(file)
         for row in csv_reader:
-            time = float(row['time'])
-            bridge_voltage = float(row['bridge_voltage'])
+            time = float(row['time_s'])
+            bridge_voltage = float(row['bridge_voltage_mv'])
             print(f"Time: {time}, Bridge Voltage: {bridge_voltage}")
 
 reader('data/readings.csv')
