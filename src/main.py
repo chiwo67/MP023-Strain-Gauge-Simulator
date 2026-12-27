@@ -66,6 +66,9 @@ def reader(filename):
     total_overload = 0
     with open(filename, 'r', newline="") as file,\
         open('data/results.csv', 'w', newline="") as output_file:
+        header = ['time_s', 'bridge_voltage_mv', 'calculated_microstrain', 'overload']
+        writer = csv.DictWriter(output_file, fieldnames=header)
+        writer.writeheader()
        
         csv_reader = csv.DictReader(file)
         for row in csv_reader:
@@ -79,6 +82,7 @@ def reader(filename):
                 total_overload += 1
             time_values.append(time)
             strain_values.append(calculated_microstrain)
+            writer.writerow({'time_s': time, 'bridge_voltage_mv': bridge_voltage, 'calculated_microstrain': calculated_microstrain, 'overload': overload_check})
     plot_graph(time_values, strain_values, strain_limit)        
 
     min_strain = min(strain_values)
