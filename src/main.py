@@ -50,6 +50,7 @@ elif mode == "backward":
 def reader(filename):
     time_values = []
     strain_values = []
+    total_overload = 0
     with open(filename, 'r', newline="") as file:
        
         csv_reader = csv.DictReader(file)
@@ -60,6 +61,8 @@ def reader(filename):
             calculated_microstrain = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
             print(f"Calculated Microstrain: {calculated_microstrain}")
             overload_check = check_overload(calculated_microstrain, strain_limit)
+            if overload_check:
+                total_overload += 1
             time_values.append(time)
             strain_values.append(calculated_microstrain)
 
@@ -67,7 +70,8 @@ def reader(filename):
     max_strain = max(strain_values)
     average_strain = sum(strain_values) / len(strain_values)
     total_readings = len(strain_values)
-    total_overload =
+    print(f"Total overload events: {total_overload}")
+    
 
 
 
