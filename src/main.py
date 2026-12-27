@@ -78,6 +78,7 @@ def reader(filename):
                 total_overload += 1
             time_values.append(time)
             strain_values.append(calculated_microstrain)
+    plot_graph(time_values, strain_values, strain_limit)        
 
     min_strain = min(strain_values)
     max_strain = max(strain_values)
