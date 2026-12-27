@@ -33,9 +33,18 @@ def check_overload(microstrain, strain_limit):
         print("Applied microstrain is within the strain limit.")
         return False
 
-gauge_factor = float(input("Enter the gauge factor: "))
-supply_voltage = float(input("Enter the supply voltage: "))
-strain_limit = float(input("Enter the strain limit: "))
+def read_parameters(filename):
+    with open(filename, 'r', newline="") as file:
+        csv_reader = csv.DictReader(file)
+        row = next(csv_reader)
+
+        gauge_factor = float(row["gauge_factor"])
+        supply_voltage = float(row["supply_voltage"])
+        strain_limit = float(row["strain_limit"])
+
+        return gauge_factor, supply_voltage, strain_limit    
+
+gauge_factor, supply_voltage, strain_limit = read_parameters('data/constants.csv')
 
 
 
