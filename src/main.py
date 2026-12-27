@@ -1,5 +1,15 @@
 import csv
 import matplotlib.pyplot as plt
+def plot_graph(time_values, strain_values, strain_limit):
+    plt.plot(time_values, strain_values, marker="o", label="Strain")
+    plt.xlabel("Time (s)")
+    plt.ylabel("Strain (με)")
+    plt.title("Strain vs. Time")
+    plt.axhline(y=strain_limit, color="red", linestyle="--", label="Upper limit")
+    plt.axhline(y=-strain_limit, color="red", linestyle="--", label="Lower limit")
+    plt.grid(True)
+    plt.legend()
+    plt.show()
 def validate_inputs(gauge_factor, supply_voltage, strain_limit):
     if gauge_factor > 0 and supply_voltage > 0 and strain_limit > 0:
         return True
