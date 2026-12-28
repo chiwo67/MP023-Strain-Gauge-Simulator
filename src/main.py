@@ -108,7 +108,7 @@ def reader(filename):
     time_values = []
     strain_values = []
     total_overload = 0
-       with open(filename, 'r', newline="") as file,\
+    with open(filename, 'r', newline="") as file,\
         open('data/results.csv', 'w', newline="") as output_file:
         header = ['time_s', 'bridge_voltage_mv', 'calculated_microstrain', 'overload']
         writer = csv.DictWriter(output_file, fieldnames=header)
@@ -116,7 +116,7 @@ def reader(filename):
        
         csv_reader = csv.DictReader(file)
         for row in csv_reader:
-            try
+            try:
                 time = float(row['time_s'])
             except ValueError:
                 print(f"Invalid time value in row: {row}")
