@@ -42,9 +42,44 @@ def check_overload(microstrain, strain_limit):
 #         strain_limit = float(row["strain_limit"])
 
 #         return gauge_factor, supply_voltage, strain_limit 
-   
+def read_parameters(filename):
+    try:
+             with open(filename, 'r', newline="") as file:
+            csv_reader = csv.DictReader(file)
+            row = next(csv_reader)
 
-gauge_factor, supply_voltage, strain_limit = read_parameters('data/constants.csv')
+            gauge_factor = float(row["gauge_factor"])
+            supply_voltage = float(row["supply_voltage"])
+            strain_limit = float(row["strain_limit"])
+
+            return gauge_factor, supply_voltage, strain_limit
+
+    except FileNotFoundError:
+        print("Error: Parameters file not found.")
+        return None
+
+    except ValueError:
+        print("Error: Invalid value in parameters file.")
+        return None
+
+    except KeyError:
+        print("Error: Missing parameter in parameters file.")
+        return None
+
+    except StopIteration:
+        print("Error: Parameters file is empty.")
+        return None
+
+    except TypeError:
+        print("Error: Invalid type in parameters file.")
+        return None
+
+ parameters = read_parameters('data/constants.csv')
+ if parameters is None:
+    print("Error: Unable to read parameters. Please check the constants.csv file.")
+    exit()
+
+    gauge_factor, supply_voltage, strain_limit = parameters
 
 
 
