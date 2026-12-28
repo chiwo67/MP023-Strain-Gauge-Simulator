@@ -16,7 +16,13 @@ def validate_inputs(gauge_factor, supply_voltage, strain_limit):
     else:
         return False
 
-
+def get_valid_number(prompt):
+    while True:
+        try:
+            number = float(input(prompt))
+            return number
+        except ValueError:
+            print("Invalid input. Please enter a number.")
 
 def forward_voltage_calculation(gauge_factor, supply_voltage, applied_microstrain):
    
@@ -89,17 +95,24 @@ else:
     print("Invalid inputs. Please enter positive values for gauge factor, supply voltage, and strain limit.")
     exit() 
 validate_inputs(gauge_factor, supply_voltage, strain_limit)
-mode = input("Enter the mode (forward/backward): ").lower().strip() 
+ 
 
+while True:
+    mode = input("Enter the mode (forward/backward): ").lower().strip()
 
+    if mode in ["forward", "backward"]:
+        break
+    else:
+        print("Invalid mode. Please enter forward or backward.")
 
 if mode == "forward": 
-     applied_microstrain= float(input("Enter the applied microstrain: "))
+     applied_microstrain= get_valid_number("Enter the applied microstrain: ")
      forward_voltage = forward_voltage_calculation(gauge_factor, supply_voltage, applied_microstrain)
      print(f"Forward voltage: {forward_voltage}")
      check_overload(applied_microstrain, strain_limit)
 elif mode == "backward":
-     bridge_voltage = float(input("Enter the bridge voltage: "))
+     bridge_voltage = get_valid_number("Enter the bridge voltage: ")
+
      backward_voltage = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
      print(f"Backward voltage: {backward_voltage}")
      check_overload(backward_voltage, strain_limit)
