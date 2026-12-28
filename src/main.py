@@ -75,7 +75,8 @@ def read_parameters(filename):
         return None
 
  parameters = read_parameters('data/constants.csv')
- if parameters is None:
+
+if parameters is None:
     print("Error: Unable to read parameters. Please check the constants.csv file.")
     exit()
 
