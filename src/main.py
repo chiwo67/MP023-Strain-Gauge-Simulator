@@ -80,9 +80,8 @@ if parameters is None:
     print("Error: Unable to read parameters. Please check the constants.csv file.")
     exit()
 
-    gauge_factor, supply_voltage, strain_limit = parameters
 
-
+gauge_factor, supply_voltage, strain_limit = parameters
 
 if validate_inputs(gauge_factor, supply_voltage, strain_limit) == True:
     print("Inputs are valid.")
@@ -109,7 +108,7 @@ def reader(filename):
     time_values = []
     strain_values = []
     total_overload = 0
-    with open(filename, 'r', newline="") as file,\
+       with open(filename, 'r', newline="") as file,\
         open('data/results.csv', 'w', newline="") as output_file:
         header = ['time_s', 'bridge_voltage_mv', 'calculated_microstrain', 'overload']
         writer = csv.DictWriter(output_file, fieldnames=header)
@@ -117,8 +116,18 @@ def reader(filename):
        
         csv_reader = csv.DictReader(file)
         for row in csv_reader:
-            time = float(row['time_s'])
-            bridge_voltage = float(row['bridge_voltage_mv'])
+            try
+                time = float(row['time_s'])
+            except ValueError:
+                print(f"Invalid time value in row: {row}")
+                continue
+
+            try:
+                bridge_voltage = float(row['bridge_voltage_mv'])
+            except ValueError:
+                print(f"Invalid bridge voltage value in row: {row}")
+                continue
+
             print(f"Time: {time}, Bridge Voltage: {bridge_voltage}")
             calculated_microstrain = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
             print(f"Calculated Microstrain: {calculated_microstrain}")
