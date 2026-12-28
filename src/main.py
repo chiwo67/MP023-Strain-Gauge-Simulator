@@ -1,6 +1,8 @@
 import csv
+from typing import overload
 import matplotlib.pyplot as plt
 def plot_graph(time_values, strain_values, strain_limit):
+    """Plots strain against time with overload limits."""
     plt.plot(time_values, strain_values, marker="o", label="Strain")
     plt.xlabel("Time (s)")
     plt.ylabel("Strain (με)")
@@ -11,12 +13,13 @@ def plot_graph(time_values, strain_values, strain_limit):
     plt.legend()
     plt.show()
 def validate_inputs(gauge_factor, supply_voltage, strain_limit):
+    """Check whether all three input parameters are positive."""    
     if gauge_factor > 0 and supply_voltage > 0 and strain_limit > 0:
         return True
     else:
         return False
-
 def get_valid_number(prompt):
+    """Request numerical input until a valid float is entered."""
     while True:
         try:
             number = float(input(prompt))
@@ -25,13 +28,14 @@ def get_valid_number(prompt):
             print("Invalid input. Please enter a number.")
 
 def forward_voltage_calculation(gauge_factor, supply_voltage, applied_microstrain):
-   
+    """Converts microstrain into bridge voltage in mV."""
     return (gauge_factor * supply_voltage * applied_microstrain * 10**-3) / 4
 
 def backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage):
-    
+    """Converts bridge voltage into microstrain."""
     return (4000 *  bridge_voltage ) / (gauge_factor * supply_voltage)  
 def check_overload(microstrain, strain_limit):
+    """Check whether the absolute strain exceeds the limit."""
     if abs(microstrain) > strain_limit:
         print("Warning: Applied microstrain exceeds the strain limit!")
         return True
@@ -49,6 +53,7 @@ def check_overload(microstrain, strain_limit):
 
 #         return gauge_factor, supply_voltage, strain_limit 
 def read_parameters(filename):
+    """Read and converts parameters from a CSV file."""
     try:
         with open(filename, 'r', newline="") as file:
             csv_reader = csv.DictReader(file)
@@ -118,6 +123,8 @@ elif mode == "backward":
      check_overload(backward_voltage, strain_limit)
 
 def reader(filename):
+    """Reads and processes data from a CSV file."""
+    
     time_values = []
     strain_values = []
     total_overload = 0
