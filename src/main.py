@@ -108,37 +108,38 @@ def reader(filename):
     time_values = []
     strain_values = []
     total_overload = 0
-    with open(filename, 'r', newline="") as file,\
-        open('data/results.csv', 'w', newline="") as output_file:
-        header = ['time_s', 'bridge_voltage_mv', 'calculated_microstrain', 'overload']
-        writer = csv.DictWriter(output_file, fieldnames=header)
-        writer.writeheader()
-       
-        csv_reader = csv.DictReader(file)
-        for row in csv_reader:
-            try:
-                time = float(row['time_s'])
-            except ValueError:
-                print(f"Invalid time value in row: {row}")
-                continue
+    try:
+        with open(filename, 'r', newline="") as file,\
+            open('data/results.csv', 'w', newline="") as output_file:
+            header = ['time_s', 'bridge_voltage_mv', 'calculated_microstrain', 'overload']
+            writer = csv.DictWriter(output_file, fieldnames=header)
+            writer.writeheader()
+        
+            csv_reader = csv.DictReader(file)
+            for row in csv_reader:
+                try:
+                    time = float(row['time_s'])
+                    bridge_voltage = float(row['bridge_voltage_mv'])
+                except (ValueError, TypeError):
+                    print(f"Invalid value in row: {row}")
+                    continue
 
-            try:
-                bridge_voltage = float(row['bridge_voltage_mv'])
-            except ValueError:
-                print(f"Invalid bridge voltage value in row: {row}")
-                continue
+            
 
-            print(f"Time: {time}, Bridge Voltage: {bridge_voltage}")
-            calculated_microstrain = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
-            print(f"Calculated Microstrain: {calculated_microstrain}")
-            overload_check = check_overload(calculated_microstrain, strain_limit)
-            if overload_check:
-                total_overload += 1
-            time_values.append(time)
-            strain_values.append(calculated_microstrain)
-            writer.writerow({'time_s': time, 'bridge_voltage_mv': bridge_voltage, 'calculated_microstrain': calculated_microstrain, 'overload': overload_check})
-    plot_graph(time_values, strain_values, strain_limit)        
-
+                print(f"Time: {time}, Bridge Voltage: {bridge_voltage}")
+                calculated_microstrain = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
+                print(f"Calculated Microstrain: {calculated_microstrain}")
+                overload_check = check_overload(calculated_microstrain, strain_limit)
+                if overload_check:
+                    total_overload += 1
+                time_values.append(time)
+                strain_values.append(calculated_microstrain)
+                writer.writerow({'time_s': time, 'bridge_voltage_mv': bridge_voltage, 'calculated_microstrain': calculated_microstrain, 'overload': overload_check})
+        plot_graph(time_values, strain_values, strain_limit)        
+    except FileNotFoundError:
+        print("Error: Data file not found.")
+        return None
+    
     min_strain = min(strain_values)
     max_strain = max(strain_values)
     average_strain = sum(strain_values) / len(strain_values)
