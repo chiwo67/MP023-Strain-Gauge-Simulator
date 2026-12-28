@@ -44,7 +44,7 @@ def check_overload(microstrain, strain_limit):
 #         return gauge_factor, supply_voltage, strain_limit 
 def read_parameters(filename):
     try:
-             with open(filename, 'r', newline="") as file:
+        with open(filename, 'r', newline="") as file:
             csv_reader = csv.DictReader(file)
             row = next(csv_reader)
 
