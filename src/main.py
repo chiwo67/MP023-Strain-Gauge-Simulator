@@ -116,6 +116,20 @@ def reader(filename):
             writer.writeheader()
         
             csv_reader = csv.DictReader(file)
+           
+
+            required_columns = ['time_s', 'bridge_voltage_mv']
+
+            if not csv_reader.fieldnames:
+                print("Error: CSV file is empty.")
+                return
+
+            for column in required_columns:
+                if column not in csv_reader.fieldnames:
+                    print(f"Error: Missing column {column}")
+                    return
+
+                
             for row in csv_reader:
                 try:
                     time = float(row['time_s'])
@@ -135,11 +149,18 @@ def reader(filename):
                 time_values.append(time)
                 strain_values.append(calculated_microstrain)
                 writer.writerow({'time_s': time, 'bridge_voltage_mv': bridge_voltage, 'calculated_microstrain': calculated_microstrain, 'overload': overload_check})
-        plot_graph(time_values, strain_values, strain_limit)        
+             
+    
     except FileNotFoundError:
         print("Error: Data file not found.")
         return None
-    
+
+    if not strain_values or not time_values:
+        print("Error: No valid readings found.")
+        return
+
+    plot_graph(time_values, strain_values, strain_limit)
+
     min_strain = min(strain_values)
     max_strain = max(strain_values)
     average_strain = sum(strain_values) / len(strain_values)
