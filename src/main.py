@@ -209,3 +209,5 @@ def main():
 
 
 reader('data/readings.csv', gauge_factor, supply_voltage, strain_limit)
+if __name__ == "__main__":
+    main()
