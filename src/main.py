@@ -203,11 +203,11 @@ def main():
     elif mode == "backward":
         bridge_voltage = get_valid_number("Enter the bridge voltage: ")
 
-        backward_voltage = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
-        print(f"Backward voltage: {backward_voltage}")
-        check_overload(backward_voltage, strain_limit)
+        calculated_microstrain = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
+        print(f"Calculated microstrain: {calculated_microstrain}")
+        check_overload(calculated_microstrain, strain_limit)
+    reader('data/readings.csv', gauge_factor, supply_voltage, strain_limit)
 
 
-reader('data/readings.csv', gauge_factor, supply_voltage, strain_limit)
 if __name__ == "__main__":
     main()
