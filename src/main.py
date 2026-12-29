@@ -1,4 +1,5 @@
 import csv
+from statistics import mode
 from typing import overload
 import matplotlib.pyplot as plt
 def plot_graph(time_values, strain_values, strain_limit):
@@ -52,77 +53,15 @@ def check_overload(microstrain, strain_limit):
 #         strain_limit = float(row["strain_limit"])
 
 #         return gauge_factor, supply_voltage, strain_limit 
-def read_parameters(filename):
-    """Read and converts parameters from a CSV file."""
-    try:
-        with open(filename, 'r', newline="") as file:
-            csv_reader = csv.DictReader(file)
-            row = next(csv_reader)
-
-            gauge_factor = float(row["gauge_factor"])
-            supply_voltage = float(row["supply_voltage"])
-            strain_limit = float(row["strain_limit"])
-
-            return gauge_factor, supply_voltage, strain_limit
-
-    except FileNotFoundError:
-        print("Error: Parameters file not found.")
-        return None
-
-    except ValueError:
-        print("Error: Invalid value in parameters file.")
-        return None
-
-    except KeyError:
-        print("Error: Missing parameter in parameters file.")
-        return None
-
-    except StopIteration:
-        print("Error: Parameters file is empty.")
-        return None
-
-    except TypeError:
-        print("Error: Invalid type in parameters file.")
-        return None
-
-parameters = read_parameters('data/constants.csv')
-
-if parameters is None:
-    print("Error: Unable to read parameters. Please check the constants.csv file.")
-    exit()
 
 
-gauge_factor, supply_voltage, strain_limit = parameters
 
-if validate_inputs(gauge_factor, supply_voltage, strain_limit) == True:
-    print("Inputs are valid.")
-else:
-    print("Invalid inputs. Please enter positive values for gauge factor, supply voltage, and strain limit.")
-    exit() 
-validate_inputs(gauge_factor, supply_voltage, strain_limit)
- 
 
-while True:
-    mode = input("Enter the mode (forward/backward): ").lower().strip()
 
-    if mode in ["forward", "backward"]:
-        break
-    else:
-        print("Invalid mode. Please enter forward or backward.")
 
-if mode == "forward": 
-     applied_microstrain= get_valid_number("Enter the applied microstrain: ")
-     forward_voltage = forward_voltage_calculation(gauge_factor, supply_voltage, applied_microstrain)
-     print(f"Forward voltage: {forward_voltage}")
-     check_overload(applied_microstrain, strain_limit)
-elif mode == "backward":
-     bridge_voltage = get_valid_number("Enter the bridge voltage: ")
 
-     backward_voltage = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
-     print(f"Backward voltage: {backward_voltage}")
-     check_overload(backward_voltage, strain_limit)
 
-def reader(filename):
+def reader(filename, gauge_factor, supply_voltage, strain_limit):
     """Reads and processes data from a CSV file."""
     
     time_values = []
@@ -194,6 +133,79 @@ def reader(filename):
 
 
 
-reader('data/readings.csv')
+
+def main():
+    """Main function to execute the program."""
+    def read_parameters(filename):
+        """Read and converts parameters from a CSV file."""
+        try:
+            with open(filename, 'r', newline="") as file:
+                csv_reader = csv.DictReader(file)
+                row = next(csv_reader)
+
+                gauge_factor = float(row["gauge_factor"])
+                supply_voltage = float(row["supply_voltage"])
+                strain_limit = float(row["strain_limit"])
+
+                return gauge_factor, supply_voltage, strain_limit
+
+        except FileNotFoundError:
+            print("Error: Parameters file not found.")
+            return None
+
+        except ValueError:
+            print("Error: Invalid value in parameters file.")
+            return None
+
+        except KeyError:
+            print("Error: Missing parameter in parameters file.")
+            return None
+
+        except StopIteration:
+            print("Error: Parameters file is empty.")
+            return None
+
+        except TypeError:
+            print("Error: Invalid type in parameters file.")
+            return None
+        
+    parameters = read_parameters('data/constants.csv')
+    
+    if parameters is None:
+        print("Error: Unable to read parameters. Please check the constants.csv file.")
+        exit()
+    
+    
+    gauge_factor, supply_voltage, strain_limit = parameters
+
+    if validate_inputs(gauge_factor, supply_voltage, strain_limit) == True:
+        print("Inputs are valid.")
+    else:
+        print("Invalid inputs. Please enter positive values for gauge factor, supply voltage, and strain limit.")
+        exit() 
+
+    validate_inputs(gauge_factor, supply_voltage, strain_limit)
+ 
+
+    while True:
+        mode = input("Enter the mode (forward/backward): ").lower().strip()
+
+        if mode in ["forward", "backward"]:
+            break
+        else:
+            print("Invalid mode. Please enter forward or backward.")
+
+    if mode == "forward": 
+        applied_microstrain= get_valid_number("Enter the applied microstrain: ")
+        forward_voltage = forward_voltage_calculation(gauge_factor, supply_voltage, applied_microstrain)
+        print(f"Forward voltage: {forward_voltage}")
+        check_overload(applied_microstrain, strain_limit)
+    elif mode == "backward":
+        bridge_voltage = get_valid_number("Enter the bridge voltage: ")
+
+        backward_voltage = backward_voltage_calculation(gauge_factor, supply_voltage, bridge_voltage)
+        print(f"Backward voltage: {backward_voltage}")
+        check_overload(backward_voltage, strain_limit)
 
 
+reader('data/readings.csv', gauge_factor, supply_voltage, strain_limit)
